@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>STRONG CRMP — создай свою историю</title>
+    <!-- Шрифты и иконки -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050b14;
+            color: #eef2ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #facc15;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Навигация */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: rgba(5, 11, 20, 0.92);
+            backdrop-filter: blur(16px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(250, 204, 21, 0.2);
+            padding: 18px 0;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #facc15, #ffb347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo span {
+            background: none;
+            color: #facc15;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #cbd5e1;
+            transition: 0.2s;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            color: #facc15;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #facc15;
+            color: #facc15;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: rgba(250, 204, 21, 0.1);
+            border-color: #ffb347;
+            color: #ffea8a;
+        }
+
+        /* Hero — с красивой графикой */
+        .hero {
+            padding: 80px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 48px;
+        }
+
+        .hero-content {
+            flex: 1.2;
+        }
+
+        .hero-badge {
+            background: rgba(250, 204, 21, 0.15);
+            color: #facc15;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 24px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-content h1 {
+            font-size: 58px;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            background: linear-gradient(to right, #ffffff, #facc15);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #94a3b8;
+            max-width: 550px;
+            margin-bottom: 32px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, #facc15, #eab308);
+            color: #0f172a;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 8px 18px rgba(250, 204, 21, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px -8px rgba(250, 204, 21, 0.4);
+            background: linear-gradient(95deg, #fbbf24, #facc15);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid #334155;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #e2e8f0;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #facc15;
+            background: rgba(250, 204, 21, 0.05);
+            color: #facc15;
+        }
+
+        .hero-graphic {
+            flex: 0.9;
+            background: radial-gradient(ellipse at 30% 40%, rgba(250, 204, 21, 0.08), rgba(0, 0, 0, 0) 70%);
+            border-radius: 48px;
+            padding: 24px;
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(250, 204, 21, 0.3);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 20px 35px -15px rgba(0, 0, 0, 0.5);
+        }
+
+        .graphic-card {
+            background: linear-gradient(145deg, #0f172a, #0a0f1c);
+            border-radius: 40px;
+            padding: 32px 24px;
+            box-shadow: 0 30px 40px -20px black;
+            border: 1px solid #facc1533;
+        }
+
+        .game-logo {
+            font-size: 64px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #ffffff 20%, #facc15 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .game-logo small {
+            font-size: 24px;
+            font-weight: 600;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            color: #facc15;
+        }
+
+        .hero-graphic i {
+            font-size: 84px;
+            color: #facc15;
+            margin: 20px 0;
+            filter: drop-shadow(0 0 12px #facc15);
+        }
+
+        .hero-graphic h3 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-top: 8px;
+            background: linear-gradient(135deg, #fff, #facc15);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-graphic .tagline {
+            font-size: 18px;
+            color: #94a3b8;
+            margin-top: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Секция преимуществ */
+        .features {
+            padding: 80px 0;
+            background: #0a101c;
+            border-top: 1px solid #1e293b;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #fff, #facc15);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #94a3b8;
+            max-width: 650px;
+            margin: 0 auto 56px auto;
+            font-size: 18px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: #0f172ad9;
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            padding: 32px 24px;
+            transition: all 0.25s;
+            border: 1px solid #1e293b;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: #facc15;
+            box-shadow: 0 20px 30px -12px rgba(250, 204, 21, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            color: #facc15;
+            margin-bottom: 24px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        /* СЕКЦИЯ "ПОГРУЗИСЬ В ИГРУ УЖЕ СЕЙЧАС" — обновленная */
+        .immersion {
+            background: linear-gradient(125deg, #050b14 0%, #0a111f 100%);
+            padding: 90px 0;
+        }
+
+        .immersion-flex {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .immersion-text {
+            flex: 1;
+        }
+
+        .immersion-text h2 {
+            font-size: 46px;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #ffffff, #facc15);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 24px;
+        }
+
+        .immersion-text p {
+            font-size: 18px;
+            color: #cbd5e6;
+            margin-bottom: 28px;
+            max-width: 90%;
+        }
+
+        .immersion-features {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            margin-bottom: 32px;
+        }
+        .immersion-features span {
+            background: rgba(250, 204, 21, 0.12);
+            border-left: 3px solid #facc15;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 15px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* кликабельная кнопка "Загрузить уже сейчас!" */
+        .download-now-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(95deg, #facc15, #eab308);
+            color: #0f172a;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 8px 18px rgba(250, 204, 21, 0.3);
+            text-decoration: none;
+            margin-top: 20px;
+        }
+        .download-now-btn:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(95deg, #fbbf24, #facc15);
+            box-shadow: 0 15px 25px -8px rgba(250, 204, 21, 0.5);
+        }
+
+        .immersion-img {
+            flex: 0.7;
+            background: #0f172a;
+            border-radius: 40px;
+            padding: 32px;
+            text-align: center;
+            border: 1px solid #facc15;
+            transition: 0.2s;
+        }
+        .immersion-img i {
+            font-size: 140px;
+            color: #facc15;
+        }
+
+        /* Новости проекта */
+        .news {
+            padding: 80px 0;
+            background: #050b14;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .news-card {
+            background: #0f172a;
+            border-radius: 28px;
+            padding: 28px;
+            border-left: 4px solid #facc15;
+            transition: 0.2s;
+        }
+
+        .news-date {
+            color: #facc15;
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .news-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        /* Download Section (Strong Launcher + Connect Strong) */
+        .download-section {
+            padding: 80px 0;
+            background: linear-gradient(145deg, #03080f, #0b1220);
+            border-top: 1px solid #facc1520;
+            border-bottom: 1px solid #facc1520;
+        }
+        .download-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        .download-card {
+            background: #0f172a;
+            border-radius: 32px;
+            padding: 40px 32px;
+            text-align: center;
+            width: 280px;
+            transition: transform 0.2s, border-color 0.2s;
+            border: 1px solid #2d3a5e;
+        }
+        .download-card:hover {
+            transform: translateY(-8px);
+            border-color: #facc15;
+        }
+        .download-icon {
+            font-size: 56px;
+            color: #facc15;
+            margin-bottom: 24px;
+        }
+        .download-card h3 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+        .download-card p {
+            color: #94a3b8;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+        .download-btn {
+            background: #facc15;
+            color: #0f172a;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 800;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 16px;
+        }
+        .download-btn:hover {
+            background: #ffd966;
+            transform: scale(1.02);
+        }
+
+        /* FAQ */
+        .faq {
+            padding: 80px 0;
+            background: #0a101c;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 28px;
+        }
+
+        .faq-item {
+            background: #0f172a;
+            border-radius: 24px;
+            padding: 24px;
+        }
+
+        .faq-item h4 {
+            color: #facc15;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .footer {
+            background: #02070f;
+            color: #94a3b8;
+            padding: 56px 0 32px;
+            border-top: 1px solid #1e293b;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #facc15, #f97316);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links div {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links h4 {
+            color: #facc15;
+            margin-bottom: 6px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #94a3b8;
+            transition: 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #facc15;
+        }
+
+        .copyright {
+            border-top: 1px solid #1e293b;
+            padding-top: 32px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .social-icon-link {
+            color: #94a3b8;
+            transition: 0.2s;
+            font-size: 22px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .social-icon-link:hover {
+            color: #facc15;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 24px; }
+            .hero-content h1 { font-size: 42px; }
+            .nav-links { gap: 18px; }
+            .section-title { font-size: 30px; }
+            .hero-graphic { margin-top: 20px; }
+            .immersion-text h2 { font-size: 34px; }
+            .immersion-text p { max-width: 100%; }
+            .download-now-btn { font-size: 16px; padding: 10px 24px; }
+        }
+        @media (max-width: 600px) {
+            .nav-flex { flex-direction: column; }
+            .hero-grid { flex-direction: column-reverse; }
+            .immersion-flex { flex-direction: column-reverse; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-flex">
+        <div class="logo"><span>STRONG</span> CRMP</div>
+        <ul class="nav-links">
+            <li><a href="#">Главная</a></li>
+            <li><a href="#features">Преимущества</a></li>
+            <li><a href="#immersion">Погружение</a></li>
+            <li><a href="#news">Новости</a></li>
+            <li><a href="#download">Загрузить</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <button class="btn-outline" id="contactBtn">Связаться</button>
+    </div>
+</nav>
+
+<!-- Hero секция STRONG CRMP -->
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-content">
+            <span class="hero-badge">🔥 СТАРТОВЫЙ БОНУС 222.222.222$</span>
+            <h1>STRONG CRMP<br>Создай свою историю</h1>
+            <p>Кроссплатформенный CRMP проект с элементами RolePlay. Получи огромный бонус и доминируй в мире сильнейших!</p>
+            <div class="btn-group">
+                <button class="btn-primary" id="getStartedBtn">Начать игру <i class="fas fa-arrow-right"></i></button>
+                <button class="btn-secondary" id="demoBtn">Скачать лаунчер</button>
+            </div>
+        </div>
+        <div class="hero-graphic">
+            <div class="graphic-card">
+                <div class="game-logo">STRONG <small>CRMP</small></div>
+                <i class="fas fa-crown"></i>
+                <h3>Создай свою историю</h3>
+                <div class="tagline">⚡ Стань легендой криминального мира ⚡</div>
+                <div style="margin-top: 24px; display: flex; justify-content: center; gap: 12px;">
+                    <span style="background:#facc1520; padding:6px 14px; border-radius:40px; font-size:12px;">RP 2026</span>
+                    <span style="background:#facc1520; padding:6px 14px; border-radius:40px; font-size:12px;">Open World</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Преимущества -->
+<section id="features" class="features">
+    <div class="container">
+        <h2 class="section-title">Почему Strong CRMP</h2>
+        <div class="section-sub">Лучший игровой опыт, уникальные механики и мощное комьюнити</div>
+        <div class="cards-grid">
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-gem"></i></div><h3>Стартовый капитал</h3><p>222.222.222 игровых рублей сразу при входе — начни путь к вершине без ограничений!</p></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-mobile-alt"></i></div><h3>Кроссплатформа</h3><p>Играй на ПК и Android. Лаунчер обеспечит стабильный доступ и актуальную версию игры.</p></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-users"></i></div><h3>RP системы</h3><p>Уникальные профессии, хобби, бизнесы и криминальные синдикаты. Создай свою историю.</p></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-calendar-alt"></i></div><h3>Регулярные ивенты</h3><p>Сезонные пропуска, турниры и еженедельные мероприятия с ценными призами.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- СЕКЦИЯ: ПОГРУЗИСЬ В ИГРУ УЖЕ СЕЙЧАС (иконка шестеренка + кнопка + измененный текст под иконкой) -->
+<section id="immersion" class="immersion">
+    <div class="container immersion-flex">
+        <div class="immersion-text">
+            <h2>ПОГРУЗИСЬ В ИГРУ<br>УЖЕ СЕЙЧАС</h2>
+            <p>Наш проект — твой пропуск в новый мир Strong CRMP. Он обеспечит стабильный доступ к серверу, актуальную версию игры и доступ к уникальным RP системам. Пройди легкий процесс установки и погрузись в игру уже сейчас!</p>
+            <div class="immersion-features">
+                <span><i class="fas fa-check-circle"></i> Стабильный доступ 24/7</span>
+                <span><i class="fas fa-gamepad"></i> Уникальные RP-системы</span>
+                <span><i class="fas fa-sync-alt"></i> Автообновления</span>
+            </div>
+            <!-- Кликабельная кнопка "Загрузить уже сейчас!" ведущая к блоку download -->
+            <button id="scrollToDownloadBtn" class="download-now-btn">
+                <i class="fas fa-download"></i> Загрузить уже сейчас!
+            </button>
+        </div>
+        <div class="immersion-img">
+            <!-- Иконка шестеренки -->
+            <i class="fas fa-cogs"></i>
+            <!-- Измененный текст: Strong CRMP проект возможностей -->
+            <p style="margin-top: 16px; font-weight: 500;">Strong CRMP проект возможностей</p>
+        </div>
+    </div>
+</section>
+
+<!-- НОВОСТИ ПРОЕКТА -->
+<section id="news" class="news">
+    <div class="container">
+        <h2 class="section-title">Новости проекта</h2>
+        <div class="section-sub">События, обновления и анонсы Strong CRMP</div>
+        <div class="news-grid">
+            <div class="news-card"><div class="news-date"><i class="far fa-calendar-alt"></i> 16.10.2026</div><h3>Волна Преступности 2.0</h3><p>Новый телефон и полностью переработанный интерфейс с более удобным управлением, добавлены приложения для черного рынка.</p></div>
+            <div class="news-card"><div class="news-date"><i class="far fa-calendar-alt"></i> 20.09.2026</div><h3>Золотые Ветра: Сезонный пропуск</h3><p>Эксклюзивные награды, 6 новых внешностей, 13 уникальных транспортных средств и усиление для бизнеса.</p></div>
+            <div class="news-card"><div class="news-date"><i class="far fa-calendar-alt"></i> 05.11.2026</div><h3>Сильный старт на Android</h3><p>Релиз обновлённого Strong Launcher для Android. Запускай игру в один клик и получай ежедневные бонусы.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Блок: Strong Launcher и Connect Strong (секция загрузки) -->
+<section id="download" class="download-section">
+    <div class="container">
+        <h2 class="section-title">Начни играть прямо сейчас</h2>
+        <div class="section-sub">Скачай Strong Launcher или подключись через Connect Strong</div>
+        <div class="download-grid">
+            <div class="download-card">
+                <div class="download-icon"><i class="fas fa-download"></i></div>
+                <h3>Strong Launcher</h3>
+                <p>Стабильный доступ к серверу, автообновления и уникальные RP-системы.</p>
+                <button class="download-btn" id="downloadLauncherBtn">Загрузить Strong Launcher</button>
+            </div>
+            <div class="download-card">
+                <div class="download-icon"><i class="fas fa-plug"></i></div>
+                <h3>Connect Strong</h3>
+                <p>Мгновенное подключение к игровому миру без лишних настроек.</p>
+                <button class="download-btn" id="connectStrongBtn">Загрузить Connect Strong</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq">
+    <div class="container">
+        <h2 class="section-title">Частые вопросы</h2>
+        <div class="section-sub">Ответы на главные вопросы о Strong CRMP</div>
+        <div class="faq-grid">
+            <div class="faq-item"><h4>Что такое Strong CRMP?</h4><p>Это кроссплатформенный CRMP проект с элементами RolePlay. Стартовый бонус 222.222.222 игровых рублей при входе!</p></div>
+            <div class="faq-item"><h4>Как начать играть?</h4><p>Скачай Strong Launcher с этого сайта (ПК) или Strong.apk для Android — быстрая установка и погружение в мир Strong.</p></div>
+            <div class="faq-item"><h4>Что такое Connect Strong?</h4><p>Утилита для быстрого входа и подключения к серверу, которая оптимизирует соединение и снижает пинг.</p></div>
+            <div class="faq-item"><h4>Ошибка при установке?</h4><p>Отключи антивирус на время установки — лаунчер и Connect Strong абсолютно безопасны.</p></div>
+            <div class="faq-item"><h4>Чем заняться на сервере?</h4><p>Профессии, бизнес, криминал, гонки, стройка империи — каждый день новые активности и ивенты.</p></div>
+            <div class="faq-item"><h4>Где правила проекта?</h4><p>Полный свод правил, форум и поддержка доступны на официальном форуме Strong CRMP.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Подвал с активными ссылками: Telegram, YouTube, Discord -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">🔥 STRONG CRMP</div>
+                <p style="margin-top: 12px; max-width: 260px;">Создай свою легенду в мире криминального ролеплея.</p>
+                <div style="margin-top: 16px; display: flex; gap: 20px;">
+                    <a href="https://t.me/strong_crmp" target="_blank" rel="noopener noreferrer" class="social-icon-link" title="Telegram"><i class="fab fa-telegram"></i></a>
+                    <a href="https://youtube.com/@young_sayerr?si=jEyxcvZI0-5BsFSj" target="_blank" rel="noopener noreferrer" class="social-icon-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://discord.com/" target="_blank" rel="noopener noreferrer" class="social-icon-link" title="Discord"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div><h4>Ресурсы</h4><a href="#">Форум</a><a href="#">Strong Launcher</a><a href="#">Connect Strong</a></div>
+                <div><h4>О проекте</h4><a href="#news">Новости</a><a href="#faq">Поддержка</a><a href="#">Вакансии</a></div>
+                <div><h4>Правовое</h4><a href="#">Лицензия</a><a href="#">Политика</a></div>
+            </div>
+        </div>
+        <div class="copyright">© 2026 STRONG CRMP — Все права защищены. Твой выбор — сильнейших.</div>
+    </div>
+</footer>
+
+<script>
+    (function(){
+        function toast(msg){
+            let cont = document.querySelector('.toast-strong');
+            if(!cont){
+                cont = document.createElement('div');
+                cont.className = 'toast-strong';
+                cont.style.position = 'fixed';
+                cont.style.bottom = '24px';
+                cont.style.right = '24px';
+                cont.style.zIndex = '9999';
+                cont.style.display = 'flex';
+                cont.style.flexDirection = 'column';
+                cont.style.gap = '12px';
+                document.body.appendChild(cont);
+            }
+            const t = document.createElement('div');
+            t.style.background = '#1e293b';
+            t.style.borderLeft = '4px solid #facc15';
+            t.style.color = '#facc15';
+            t.style.padding = '12px 20px';
+            t.style.borderRadius = '16px';
+            t.style.fontWeight = '500';
+            t.style.backdropFilter = 'blur(8px)';
+            t.innerText = msg;
+            cont.appendChild(t);
+            setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=> t.remove(),300); }, 3000);
+        }
+
+        // Кнопка "Загрузить уже сейчас!" плавно скроллит к секции download
+        const scrollBtn = document.getElementById('scrollToDownloadBtn');
+        if(scrollBtn) {
+            scrollBtn.addEventListener('click', () => {
+                const downloadSection = document.getElementById('download');
+                if(downloadSection) {
+                    downloadSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    toast('Секция загрузки будет доступна чуть позже');
+                }
+            });
+        }
+
+        document.getElementById('getStartedBtn')?.addEventListener('click',()=>toast('🚀 Переход на страницу регистрации Strong CRMP. Бонус уже ждёт!'));
+        document.getElementById('demoBtn')?.addEventListener('click',()=>toast('📲 Скачай Strong Launcher для ПК или .apk для Android — начни играть сейчас!'));
+        document.getElementById('contactBtn')?.addEventListener('click',()=>toast('💬 Свяжись с нами в Telegram или Discord — поддержка 24/7.'));
+        document.getElementById('downloadLauncherBtn')?.addEventListener('click',()=>toast('⚡ Скачивание Strong Launcher началось! Добро пожаловать в игру.'));
+        document.getElementById('connectStrongBtn')?.addEventListener('click',()=>toast('🔌 Connect Strong — подключение к серверу выполнено! Приятной игры.'));
+
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click',function(e){
+                const id = this.getAttribute('href');
+                if(id === "#") return;
+                const el = document.querySelector(id);
+                if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); }
+            });
+        });
+    })();
+</script>
+</body>
+</html>
